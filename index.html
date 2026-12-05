@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Descarga el instalador de NetBoost para Windows.">
-  <title>Descargar NetBoost</title>
+  <meta name="description" content="Monitoriza tu conexión, revisa procesos y puertos, y gestiona descargas con NetBoost para Windows.">
+  <title>NetBoost para Windows</title>
   <style>
     :root {
       color-scheme: dark;
@@ -19,31 +19,20 @@
     * { box-sizing: border-box; }
 
     body {
-      min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 28px;
       background:
-        radial-gradient(ellipse at 18% 16%, #0c5d4933, transparent 38%),
-        radial-gradient(ellipse at 84% 78%, #124b7730, transparent 40%),
+        radial-gradient(ellipse at 12% 4%, #0c5d4928, transparent 34rem),
+        radial-gradient(ellipse at 92% 48%, #124b7728, transparent 38rem),
         #080c12;
     }
 
-    main {
-      width: min(100%, 680px);
-      padding: clamp(28px, 7vw, 58px);
-      border: 1px solid #ffffff16;
-      border-radius: 24px;
-      background: linear-gradient(145deg, #121923f2, #0d131bf5);
-      box-shadow: 0 28px 90px #0008, inset 0 1px #ffffff0a;
-    }
+    main { width: min(100% - 36px, 960px); margin: 0 auto; padding: 42px 0 56px; }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 11px;
-      color: #b8c5d2;
+      color: #c1ccd7;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: .2em;
@@ -51,9 +40,18 @@
 
     .brand svg { width: 30px; height: 30px; }
 
+    .hero {
+      margin-top: 58px;
+      padding: clamp(26px, 6vw, 58px);
+      border: 1px solid #ffffff16;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #121923f2, #0d131bf5);
+      box-shadow: 0 28px 90px #0006, inset 0 1px #ffffff0a;
+    }
+
     h1 {
-      margin: 35px 0 14px;
-      font-size: clamp(38px, 8vw, 60px);
+      margin: 0 0 16px;
+      font-size: clamp(38px, 8vw, 64px);
       line-height: 1.04;
       letter-spacing: -.045em;
       background: linear-gradient(100deg, #55e69a 8%, #54b9f4 88%);
@@ -63,7 +61,7 @@
     }
 
     .intro {
-      max-width: 490px;
+      max-width: 640px;
       margin: 0;
       color: #aab7c5;
       font-size: 17px;
@@ -71,43 +69,28 @@
     }
 
     .download {
-      display: flex;
-      min-height: 62px;
+      display: inline-flex;
+      min-height: 58px;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-top: 34px;
-      border: 0;
-      border-radius: 13px;
+      gap: 11px;
+      margin-top: 28px;
+      padding: 0 24px;
+      border-radius: 12px;
       background: linear-gradient(105deg, #19b76e, #168dd0);
       color: #06120f;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 750;
       text-decoration: none;
       box-shadow: 0 10px 30px #148f7138;
-      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+      transition: transform .18s ease, filter .18s ease;
     }
 
-    .download:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.1);
-      box-shadow: 0 14px 36px #148f7155;
-    }
+    .download:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .download:focus-visible { outline: 3px solid #c5f6df; outline-offset: 4px; }
+    .download svg { width: 20px; height: 20px; }
 
-    .download:focus-visible {
-      outline: 3px solid #c5f6df;
-      outline-offset: 4px;
-    }
-
-    .download svg { width: 21px; height: 21px; }
-
-    .details {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
+    .details { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
     .detail {
       padding: 8px 11px;
       border: 1px solid #ffffff14;
@@ -116,13 +99,59 @@
       font-size: 12px;
     }
 
+    section { margin-top: 42px; }
+    h2 { margin: 0 0 18px; font-size: 22px; letter-spacing: -.02em; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .feature {
+      padding: 20px;
+      border: 1px solid #ffffff12;
+      border-radius: 15px;
+      background: #101720c9;
+    }
+
+    .feature h3 { margin: 0 0 8px; color: #e6edf4; font-size: 15px; }
+    .feature p { margin: 0; color: #98a7b6; font-size: 14px; line-height: 1.65; }
+
+    .changelog { display: grid; gap: 10px; }
+    details {
+      border: 1px solid #ffffff12;
+      border-radius: 13px;
+      background: #101720c9;
+    }
+
+    summary {
+      padding: 15px 18px;
+      color: #dce6ee;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    summary::marker { color: #55e69a; }
+    details ul { margin: 0; padding: 0 22px 18px 40px; color: #98a7b6; line-height: 1.7; }
+    details li + li { margin-top: 5px; }
+
     .note {
-      margin: 25px 0 0;
+      margin: 30px 0 0;
       padding-top: 20px;
       border-top: 1px solid #ffffff12;
       color: #8493a3;
       font-size: 13px;
-      line-height: 1.65;
+      line-height: 1.7;
+    }
+
+    footer { margin-top: 22px; color: #667586; font-size: 12px; }
+
+    @media (max-width: 640px) {
+      main { width: min(100% - 24px, 960px); padding-top: 24px; }
+      .hero { margin-top: 34px; }
+      .features { grid-template-columns: 1fr; }
+      .download { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -140,23 +169,101 @@
       NETBOOST
     </div>
 
-    <h1>Tu conexión,<br>de un vistazo.</h1>
-    <p class="intro">Descarga NetBoost para monitorizar tu red, revisar el uso de conexión y acceder a herramientas de optimización. También permite descargar vídeos públicos de YouTube cuando tienes autorización.</p>
+    <header class="hero">
+      <h1>Tu conexión,<br>de un vistazo.</h1>
+      <p class="intro">Una herramienta de escritorio para monitorizar la red, inspeccionar actividad de procesos y puertos, comprobar DNS y administrar descargas desde una interfaz clara.</p>
+      <a class="download" href="https://github.com/pjtejedaa21-debug/NetBoost-app/releases/latest/download/NetBoost-Setup.exe">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Descargar NetBoost
+      </a>
+      <div class="details" aria-label="Detalles de descarga">
+        <span class="detail">Windows 10 / 11 · 64 bits</span>
+        <span class="detail">Instalador para usuario</span>
+        <span class="detail">Versión 1.1.2</span>
+      </div>
+    </header>
 
-    <a class="download" href="https://github.com/pjtejedaa21-debug/NetBoost-app/releases/latest/download/NetBoost-Setup.exe">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      Descargar instalador
-    </a>
+    <section aria-labelledby="features-title">
+      <h2 id="features-title">Qué puedes hacer</h2>
+      <div class="features">
+        <article class="feature">
+          <h3>Monitor en tiempo real</h3>
+          <p>Consulta velocidad de subida y descarga, ping, pérdida de paquetes y gráficos con escala adaptable.</p>
+        </article>
+        <article class="feature">
+          <h3>Procesos, conexiones y puertos</h3>
+          <p>Revisa conexiones abiertas y puertos por proceso, ordena métricas y finaliza procesos con confirmación. Las tasas de I/O incluyen disco y no se presentan como tráfico de red.</p>
+        </article>
+        <article class="feature">
+          <h3>Diagnóstico y optimización</h3>
+          <p>Comprueba resolución y latencia DNS, revisa ajustes TCP compatibles con Windows y aplica correcciones seleccionadas.</p>
+        </article>
+        <article class="feature">
+          <h3>Descargas controladas</h3>
+          <p>Pega un enlace para descargar archivos. Controla progreso, pausa, reanudación, detención y límites de velocidad.</p>
+        </article>
+        <article class="feature">
+          <h3>Interfaz compacta</h3>
+          <p>Accede a las herramientas desde pestañas, mantén la aplicación en la bandeja si lo prefieres y configura el inicio automático.</p>
+        </article>
+        <article class="feature">
+          <h3>Permisos bajo demanda</h3>
+          <p>La aplicación se abre normalmente; solo solicita permisos de administrador cuando una acción protegida los necesita.</p>
+        </article>
+      </div>
+    </section>
 
-    <div class="details" aria-label="Detalles de descarga">
-      <span class="detail">Windows 10 / 11 · 64 bits</span>
-      <span class="detail">Instalador · aprox. 264 MB</span>
-      <span class="detail">Versión 1.1.1</span>
-    </div>
+    <section aria-labelledby="changelog-title">
+      <h2 id="changelog-title">Historial de versiones</h2>
+      <div class="changelog">
+        <details open>
+          <summary>v1.1.2 · Monitor y optimizador renovados</summary>
+          <ul>
+            <li>Gráfico de conexiones por proceso y visualización explícita de puertos.</li>
+            <li>Selección de procesos estable durante las actualizaciones y ordenación numérica correcta.</li>
+            <li>Comprobación de salud DNS y diagnósticos TCP ejecutados sin bloquear la interfaz.</li>
+            <li>Correcciones de red confirmadas individualmente y elevación solo para acciones protegidas.</li>
+            <li>Inicio más fluido y ventana visible al abrir NetBoost manualmente.</li>
+            <li>El test de velocidad muestra sus resultados en una ventana y notifica los errores de conexión.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>v1.1.1 · Mejoras del gestor de descargas</summary>
+          <ul>
+            <li>Correcciones de estabilidad y controles más claros para detalles, reintento y quitar descargas.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>v1.1.0 · Nueva experiencia de descargas</summary>
+          <ul>
+            <li>Ventana de progreso con pausa, reanudación, límite de velocidad y estado de cada tarea.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>v1.0.2 · Progreso y controles</summary>
+          <ul>
+            <li>Mejoras en nombres de archivo, tipos de contenido, progreso y gestión de tareas.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>v1.0.1 · Descargas directas</summary>
+          <ul>
+            <li>Soporte de enlaces directos HTTP/HTTPS con pausa, reanudación y límites de velocidad.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>v1.0.0 · Lanzamiento inicial</summary>
+          <ul>
+            <li>Aplicación de escritorio para Windows con monitor de red, bandeja del sistema e instalador.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
 
-    <p class="note">La instalación es por usuario y no requiere permisos de administrador. El inicio automático se puede desactivar durante la instalación. Para descargar vídeos de YouTube, instala Node.js 20 o posterior y asegúrate de que esté disponible en PATH. El botón descarga la versión más reciente del instalador desde las publicaciones de GitHub.</p>
+    <p class="note">La instalación se realiza en el perfil del usuario. Los ajustes del sistema que requieren permisos se solicitan solo al aplicar la acción y muestran una confirmación antes de modificarse. Descarga siempre el instalador desde la publicación oficial.</p>
+    <footer>El botón descarga la versión más reciente desde las publicaciones oficiales de GitHub.</footer>
   </main>
 </body>
 </html>
